@@ -1,0 +1,107 @@
+{
+  "childProfile": {
+    "child_id": 1,
+    "name": "Ava",
+    "age": 6,
+    "avatar": "child_avatar_01.png",
+    "created_at": "2025-11-14T20:30:00Z",
+    "last_played": "2025-11-14T20:45:00Z",
+    
+    "emotional_state": {
+      "current": "curious",
+      "history": [
+        {
+          "timestamp": "2025-11-14T20:30:00Z",
+          "emotion": "curious"
+        },
+        {
+          "timestamp": "2025-11-13T19:15:00Z",
+          "emotion": "calm"
+        }
+      ]
+    },
+    
+    "learning_goals": [
+      {
+        "goal_type": "science",
+        "priority": "high",
+        "progress": 65,
+        "target_date": "2025-12-31"
+      },
+      {
+        "goal_type": "reading",
+        "priority": "medium",
+        "progress": 40,
+        "target_date": "2026-01-15"
+      }
+    ],
+    
+    "interests": [
+      {
+        "interest_type": "animals",
+        "priority": 10,
+        "selected_at": "2025-11-01T10:00:00Z"
+      },
+      {
+        "interest_type": "space",
+        "priority": 9,
+        "selected_at": "2025-11-01T10:00:00Z"
+      },
+      {
+        "interest_type": "dinosaurs",
+        "priority": 7,
+        "selected_at": "2025-11-05T15:30:00Z"
+      }
+    ],
+    
+    "reading_level": {
+      "level": 2,
+      "description": "Ages 5-6: Moderate complexity, emerging reading skills",
+      "vocabulary_range": "500-1000 words",
+      "last_assessed": "2025-11-10T14:00:00Z"
+    },
+    
+    "story_progress": {
+      "total_stars_collected": 12,
+      "total_sessions": 8,
+      "favorite_character": "friendly_fox",
+      "previous_choices": [
+        {
+          "session_id": 8,
+          "choice": "helped the forest fox",
+          "timestamp": "2025-11-14T20:40:00Z"
+        },
+        {
+          "session_id": 8,
+          "choice": "chose the math puzzle",
+          "timestamp": "2025-11-14T20:42:00Z"
+        }
+      ],
+      "completed_storylines": [
+        "constellation_quest_path_a",
+        "constellation_quest_path_c"
+      ]
+    },
+    
+    "difficulty_preferences": {
+      "current_level": 2,
+      "auto_adjust": true,
+      "preferred_pace": "moderate"
+    },
+    
+    "ar_preferences": {
+      "interaction_mode": "touch_and_gesture",
+      "voice_enabled": false,
+      "background_brightness": "medium",
+      "sound_effects": true,
+      "music_volume": 0.7
+    },
+    
+    "parent_settings": {
+      "bedtime_mode": true,
+      "session_duration_limit": 20,
+      "educational_priority": "balanced",
+      "content_restrictions": []
+    }
+  }
+}

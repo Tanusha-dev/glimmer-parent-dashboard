@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Glimmer - Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            margin-bottom: 40px;
+        }
+        .title {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #f0f0f0;
+            overflow-x: auto;
+        }
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .tab:hover {
+            color: #667eea;
+        }
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Settings Sections */
+        .settings-section {
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            font-size: 1.3em;
+        }
+        .section-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        /* Setting Item */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .setting-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .setting-info {
+            flex: 1;
+        }
+        .setting-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .setting-desc {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .setting-control {
+            margin-left: 20px;
+        }
+        
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: #ddd;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .toggle-switch.active {
+            background: #667eea;
+        }
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(30px);
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            background: white;
+            cursor: pointer;
+            min-width: 150px;
+        }
+        .dropdown:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        /* Slider */
+        .slider-container {
+            width: 200px;
+        }
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+        }
+        .slider-value {
+            text-align: center;
+            margin-top: 5px;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        /* Time Picker */
+        .time-input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            width: 120px;
+        }
+        .time-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        /* Child Selector Cards */
+        .child-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .child-card-mini {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .child-card-mini:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .child-card-mini.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+        }
+        .child-avatar-mini {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .child-name-mini {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        /* Notification Item */
+        .notification-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .notification-icon {
+            font-size: 2em;
+        }
+        .notification-text {
+            flex: 1;
+        }
+        .notification-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .notification-desc {
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        /* Action Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,107,157,0.4);
+        }
+        
+        /* Alert Box */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .alert-info {
+            background: rgba(102,126,234,0.1);
+            border-left: 4px solid #667eea;
+            color: #667eea;
+        }
+        .alert-warning {
+            background: rgba(255,211,61,0.1);
+            border-left: 4px solid #ffd93d;
+            color: #d4a000;
+        }
+        .alert-icon {
+            font-size: 1.5em;
+        }
+        
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">⚙️ Settings</div>
+            <div class="subtitle">Manage your account and child preferences</div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('general')">🏠 General</button>
+            <button class="tab" onclick="switchTab('children')">👶 Children</button>
+            <button class="tab" onclick="switchTab('content')">📚 Content & Learning</button>
+            <button class="tab" onclick="switchTab('privacy')">🔒 Privacy & Safety</button>
+            <button class="tab" onclick="switchTab('notifications')">🔔 Notifications</button>
+            <button class="tab" onclick="switchTab('account')">👤 Account</button>
+        </div>
+
+        <!-- General Tab -->
+        <div class="tab-content active" id="general">
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">🌐</span>
+                    Language & Region
+                </div>
+                <div class="section-description">
+                    Set your preferred language and regional settings for the app
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">App Language</div>
+                        <div class="setting-desc">Choose your preferred language</div>
+                    </div>
+                    <div class="setting-control">
+                        <select class="dropdown">
+                            <option>English (US)</option>
+                            <option>English (UK)</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                            <option>German</option>
+                            <option>Hindi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Time Zone</div>
+                        <div class="setting-desc">Automatically detected from your device</div>
+                    </div>
+                    <div class="setting-control">
+                        <select class="dropdown">
+                            <option>EST (UTC-5)</option>
+                            <option>PST (UTC-8)</option>
+                            <option>GMT (UTC+0)</option>
+                            <option>IST (UTC+5:30)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">🎨</span>
+                    Display & Appearance
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Theme Mode</div>
+                        <div class="setting-desc">Choose between light and dark themes</div>
+                    </div>
+                    <div class="setting-control">
+                        <select class="dropdown">
+                            <option>Light</option>
+                            <option>Dark</option>
+                            <option>Auto (Based on time)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Large Text</div>
+                        <div class="setting-desc">Make text easier to read</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Children Tab -->
+        <div class="tab-content" id="children">
+            <div class="alert alert-info">
+                <span class="alert-icon">ℹ️</span>
+                <span>Select a child to customize their settings</span>
+            </div>
+
+            <div class="child-cards">
+                <div class="child-card-mini selected" onclick="selectChild(this, 'ava')">
+                    <div class="child-avatar-mini">👧</div>
+                    <div class="child-name-mini">Ava</div>
+                </div>
+                <div class="child-card-mini" onclick="selectChild(this, 'leo')">
+                    <div class="child-avatar-mini">👦</div>
+                    <div class="child-name-mini">Leo</div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">⏰</span>
+                    Session Settings
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Daily Time Limit</div>
+                        <div class="setting-desc">Maximum playtime per day</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" class="slider" min="10" max="120" value="30" 
+                                   oninput="updateSliderValue(this, 'timeLimit')">
+                            <div class="slider-value" id="timeLimit">30 minutes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Session Duration</div>
+                        <div class="setting-desc">Length of each story session</div>
+                    </div>
+                    <div class="setting-control">
+                        <select class="dropdown">
+                            <option>10 minutes</option>
+                            <option selected>20 minutes</option>
+                            <option>30 minutes</option>
+                            <option>No limit</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Bedtime Mode</div>
+                        <div class="setting-desc">Automatically pause sessions at bedtime</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Bedtime</div>
+                        <div class="setting-desc">Set bedtime for this child</div>
+                    </div>
+                    <div class="setting-control">
+                        <input type="time" class="time-input" value="20:00">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">🎮</span>
+                    AR Experience
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Voice Interaction</div>
+                        <div class="setting-desc">Allow voice commands in AR</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Sound Effects</div>
+                        <div class="setting-desc">Enable sounds during stories</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Music Volume</div>
+                        <div class="setting-desc">Background music level</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" class="slider" min="0" max="100" value="70" 
+                                   oninput="updateSliderValue(this, 'musicVolume', '%')">
+                            <div class="slider-value" id="musicVolume">70%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content & Learning Tab -->
+        <div class="tab-content" id="content">
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">🎯</span>
+                    Learning Goals
+                </div>
+                <div class="section-description">
+                    Prioritize educational content based on your child's needs
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Educational Priority</div>
+                        <div class="setting-desc">Balance between education and entertainment</div>
+                    </div>
+                    <div class="setting-control">
+                        <select class="dropdown">
+                            <option>Entertainment Focus</option>
+                            <option selected>Balanced</option>
+                            <option>Education Focus</option>
+                            <option>Maximum Learning</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Difficulty Adjustment</div>
+                        <div class="setting-desc">Automatically adjust based on performance</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Reading Level</div>
+                        <div class="setting-desc">Current level: Level 2 (Ages 5-6)</div>
+                    </div>
+                    <div class="setting-control">
+                        <select class="dropdown">
+                            <option>Level 1 (Ages 3-4)</option>
+                            <option selected>Level 2 (Ages 5-6)</option>
+                            <option>Level 3 (Ages 7-8)</option>
+                            <option>Auto-adjust</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">🚫</span>
+                    Content Restrictions
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Age-Appropriate Content Only</div>
+                        <div class="setting-desc">Filter content by age rating</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Scary Content</div>
+                        <div class="setting-desc">Block potentially frightening themes</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">📊</span>
+                    Progress Tracking
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Stories This Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">87%</div>
+                        <div class="stat-label">Avg Completion</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">2.5h</div>
+                        <div class="stat-label">Daily Avg Time</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Weekly Progress Reports</div>
+                        <div class="setting-desc">Email summary of learning progress</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy & Safety Tab -->
+        <div class="tab-content" id="privacy">
+            <div class="alert alert-warning">
+                <span class="alert-icon">⚠️</span>
+                <span>These settings help protect your child's privacy and safety</span>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">🔐</span>
+                    Data & Privacy
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Save Gameplay Data</div>
+                        <div class="setting-desc">Store session data for analytics</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Voice Recording</div>
+                        <div class="setting-desc">Allow recording for voice interactions</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Camera Access</div>
+                        <div class="setting-desc">Required for AR experiences</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">👨‍👩‍👧</span>
+                    Parental Controls
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Require PIN for Purchases</div>
+                        <div class="setting-desc">Prevent accidental in-app purchases</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Child Cannot Delete Account</div>
+                        <div class="setting-desc">Only parents can remove profiles</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Parent Dashboard Access</div>
+                        <div class="setting-desc">Require password to view analytics</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">📱</span>
+                    Device Management
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Connected Devices</div>
+                        <div class="setting-desc">2 devices currently authorized</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="manageDevices()">Manage</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Tab -->
+        <div class="tab-content" id="notifications">
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">📧</span>
+                    Email Notifications
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">⭐</div>
+                    <div class="notification-text">
+                        <div class="notification-title">Achievement Alerts</div>
+                        <div class="notification-desc">When your child earns new badges or stars</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-icon">📊</div>
+                    <div class="notification-text">
+                        <div class="notification-title">Weekly Progress Reports</div>
+                        <div class="notification-desc">Summary of learning activities</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-icon">⏰</div>
+                    <div class="notification-text">
+                        <div class="notification-title">Session Reminders</div>
+                        <div class="notification-desc">Daily reminders for learning time</div>
+                    </div>
+                    <div class="toggle-switch" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-icon">🆕</div>
+                    <div class="notification-text">
+                        <div class="notification-title">New Content</div>
+                        <div class="notification-desc">Updates about new stories and features</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">📱</span>
+                    Push Notifications
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">🔔</div>
+                    <div class="notification-text">
+                        <div class="notification-title">Session Complete</div>
+                        <div class="notification-desc">When child finishes a story</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-icon">⏱️</div>
+                    <div class="notification-text">
+                        <div class="notification-title">Time Limit Warnings</div>
+                        <div class="notification-desc">5 minutes before daily limit</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-icon">🌙</div>
+                    <div class="notification-text">
+                        <div class="notification-title">Bedtime Alerts</div>
+                        <div class="notification-desc">15 minutes before bedtime</div>
+                    </div>
+                    <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Tab -->
+        <div class="tab-content" id="account">
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">👤</span>
+                    Account Information
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Parent Name</div>
+                        <div class="setting-desc">Priya Sharma</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="editProfile()">Edit</button>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Email Address</div>
+                        <div class="setting-desc">priya.sharma@email.com</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="changeEmail()">Change</button>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Password</div>
+                        <div class="setting-desc">••••••••</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="changePassword()">Change</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">💳</span>
+                    Subscription & Billing
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Current Plan</div>
+                        <div class="setting-desc">Premium Family Plan - $14.99/month</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="managePlan()">Manage</button>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Next Billing Date</div>
+                        <div class="setting-desc">December 15, 2025</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="viewBilling()">View History</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">💾</span>
+                    Data Management
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Download My Data</div>
+                        <div class="setting-desc">Export all your account data</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="downloadData()">Download</button>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Clear Cache</div>
+                        <div class="setting-desc">Free up 234 MB of storage</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-secondary" onclick="clearCache()">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="section-title">
+                    <span class="section-icon">⚠️</span>
+                    Danger Zone
+                </div>
+                <div class="section-description">
+                    Irreversible actions - proceed with caution
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Delete Account</div>
+                        <div class="setting-desc">Permanently delete your account and all data</div>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="saveSettings()">💾 Save Changes</button>
+            <button class="btn btn-secondary" onclick="window.location.href='parent-dashboard.html'">← Back to Dashboard</button>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Toggle switch
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+
+        // Update slider value
+        function updateSliderValue(slider, elementId, suffix = ' minutes') {
+            const value = slider.value;
+            document.getElementById(elementId).textContent = value + suffix;
+        }
+
+        // Select child
+        function selectChild(element, childId) {
+            document.querySelectorAll('.child-card-mini').forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            console.log('Selected child:', childId);
+        }
+
+        // Save settings
+        function saveSettings() {
+            // Show success message
+            alert('✅ Settings saved successfully!');
+        }
+
+        // Account actions
+        function editProfile() {
+            alert('Edit Profile - Feature coming soon!');
+        }
+
+        function changeEmail() {
+            const newEmail = prompt('Enter new email address:');
+            if(newEmail) {
+                alert('Verification email sent to ' + newEmail);
+            }
+        }
+
+        function changePassword() {
+            alert('Change Password - Feature coming soon!');
+        }
+
+        function managePlan() {
+            alert('Manage Subscription - Feature coming soon!');
+        }
+
+        function viewBilling() {
+            alert('Billing History - Feature coming soon!');
+        }
+
+        function downloadData() {
+            if(confirm('Download all your data?\n\nThis may take a few minutes.')) {
+                alert('📥 Data export started! You\'ll receive an email when ready.');
+            }
+        }
+
+        function clearCache() {
+            if(confirm('Clear cache data?\n\nThis will free up 234 MB of storage.')) {
+                alert('🗑️ Cache cleared successfully!');
+            }
+        }
+
+        function manageDevices() {
+            alert('Device Management - Feature coming soon!');
+        }
+
+        function deleteAccount() {
+            const confirmation = prompt('⚠️ WARNING: This cannot be undone!\n\nType "DELETE" to confirm account deletion:');
+            if(confirmation === 'DELETE') {
+                alert('Account deletion initiated. You will receive a confirmation email.');
+            }
+        }
+    </script>
+</body>
+</html>

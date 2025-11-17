@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Glimmer - Child Profile</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin: 0;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            margin: 20px auto;
+        }
+        .name {
+            font-size: 2.5em;
+            color: #333;
+            font-weight: bold;
+            text-align: center;
+        }
+        .age {
+            background: #f093fb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .center {
+            text-align: center;
+        }
+        .section {
+            margin: 30px 0;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .interests {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .interest-card {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        .interest-card.selected {
+            background: #667eea;
+            color: white;
+        }
+        .progress-item {
+            margin: 15px 0;
+        }
+        .progress-bar {
+            background: #f0f0f0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #ff6b9d, #ffd93d);
+            height: 100%;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.3em;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Glimmer</h1>
+            <p style="font-size:1.2em; color:#666;">Your Magical Story Adventure!</p>
+        </div>
+
+        <div class="avatar">👧</div>
+        
+        <div class="center">
+            <div class="name">Ava</div>
+            <div class="age">🎂 6 years old</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">😊 Current Mood: Curious</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎨 Favorite Interests</div>
+            <div class="interests">
+                <div class="interest-card selected">🐾 Animals</div>
+                <div class="interest-card selected">🚀 Space</div>
+                <div class="interest-card">🦖 Dinosaurs</div>
+                <div class="interest-card">🧚 Fairies</div>
+                <div class="interest-card selected">🎭 Stories</div>
+                <div class="interest-card">🎵 Music</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📚 Learning Progress</div>
+            <div class="progress-item">
+                <strong>🔬 Science Explorer - 65%</strong>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:65%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <strong>📖 Reading Master - 40%</strong>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:40%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🏆 Achievements</div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Stars Collected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Stories Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">L2</div>
+                    <div class="stat-label">Reading Level</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">🦊</div>
+                    <div class="stat-label">Favorite Friend</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="center" style="margin-top:30px;">
+            <button class="btn">🌟 Start New Story!</button>
+        </div>
+    </div>
+</body>
+</html>

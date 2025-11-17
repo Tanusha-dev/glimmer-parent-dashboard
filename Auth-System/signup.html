@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Glimmer - Parent Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .signup-container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px;
+            padding: 50px 40px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .logo h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .logo p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #999;
+            position: relative;
+            z-index: 1;
+        }
+        .step.active {
+            background: #667eea;
+            color: white;
+        }
+        .step.completed {
+            background: #43e97b;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-family: Arial, sans-serif;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-input.error {
+            border-color: #ff6b9d;
+        }
+        .error-message {
+            color: #ff6b9d;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+        .password-wrapper {
+            position: relative;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2em;
+            user-select: none;
+        }
+        .password-strength {
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+        }
+        .password-strength-bar.weak {
+            width: 33%;
+            background: #ff6b9d;
+        }
+        .password-strength-bar.medium {
+            width: 66%;
+            background: #ffd93d;
+        }
+        .password-strength-bar.strong {
+            width: 100%;
+            background: #43e97b;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .checkbox-wrapper label {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .checkbox-wrapper label a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .checkbox-wrapper label a:hover {
+            text-decoration: underline;
+        }
+        .signup-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .signup-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            color: #999;
+            font-size: 0.9em;
+            position: relative;
+            z-index: 1;
+        }
+        .social-signup {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .social-btn {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .social-btn:hover {
+            border-color: #667eea;
+            background: #f9f9f9;
+        }
+        .login-link {
+            text-align: center;
+            color: #666;
+            font-size: 0.95em;
+        }
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        .success-message {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+        .success-message.show {
+            display: block;
+        }
+        .success-message h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Logo -->
+        <div class="logo">
+            <h1>✨ Glimmer</h1>
+            <p>Create Your Parent Account</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step active" id="step1">1</div>
+            <div class="step" id="step2">2</div>
+            <div class="step" id="step3">3</div>
+        </div>
+
+        <!-- Success Message (hidden initially) -->
+        <div class="success-message" id="successMessage">
+            <h2>🎉 Account Created!</h2>
+            <p style="margin-top: 10px;">Welcome to Glimmer! Redirecting to login...</p>
+        </div>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <!-- Step 1: Personal Info -->
+            <div id="stepContent1">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First Name</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            class="form-input" 
+                            placeholder="Priya"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last Name</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            class="form-input" 
+                            placeholder="Sharma"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder="priyasharma@email.com"
+                        required
+                    >
+                    <div class="error-message" id="emailError">Please enter a valid email address</div>
+                </div>
+
+                <button type="button" class="signup-btn" onclick="nextStep(1)">Continue →</button>
+            </div>
+
+            <!-- Step 2: Create Password -->
+            <div id="stepContent2" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" for="password">Create Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input" 
+                            placeholder="Enter password (min 6 characters)"
+                            required
+                            minlength="6"
+                            oninput="checkPasswordStrength()"
+                        >
+                        <span class="toggle-password" onclick="togglePassword('password')">👁️</span>
+                    </div>
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="passwordStrength"></div>
+                    </div>
+                    <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            class="form-input" 
+                            placeholder="Re-enter password"
+                            required
+                        >
+                        <span class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</span>
+                    </div>
+                    <div class="error-message" id="confirmError">Passwords do not match</div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="signup-btn" onclick="prevStep(2)" style="background: #f5f5f5; color: #333;">← Back</button>
+                    <button type="button" class="signup-btn" onclick="nextStep(2)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Terms & Submit -->
+            <div id="stepContent3" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number (Optional)</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        class="form-input" 
+                        placeholder="+1 (555) 123-4567"
+                    >
+                </div>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#" onclick="showTerms(event)">Terms of Service</a> and <a href="#" onclick="showPrivacy(event)">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="newsletter">
+                    <label for="newsletter">
+                        Send me tips and updates about Glimmer
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="signup-btn" onclick="prevStep(3)" style="background: #f5f5f5; color: #333;">← Back</button>
+                    <button type="submit" class="signup-btn">Create Account</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">
+            <span>or sign up with</span>
+        </div>
+
+        <!-- Social Sign Up -->
+        <div class="social-signup">
+            <button class="social-btn" onclick="socialSignup('google')">
+                <span>🔵</span> Google
+            </button>
+            <button class="social-btn" onclick="socialSignup('apple')">
+                <span>🍎</span> Apple
+            </button>
+        </div>
+
+        <!-- Login Link -->
+        <div class="login-link">
+            Already have an account? <a href="login.html">Log In</a>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        // Next step
+        function nextStep(step) {
+            // Validate current step
+            if (step === 1) {
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('email').value;
+                
+                if (!firstName || !lastName || !validateEmail(email)) {
+                    if (!validateEmail(email)) {
+                        document.getElementById('email').classList.add('error');
+                        document.getElementById('emailError').classList.add('show');
+                    }
+                    return;
+                }
+            } else if (step === 2) {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password.length < 6) {
+                    document.getElementById('password').classList.add('error');
+                    document.getElementById('passwordError').classList.add('show');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    document.getElementById('confirmPassword').classList.add('error');
+                    document.getElementById('confirmError').classList.add('show');
+                    return;
+                }
+            }
+            
+            // Hide current step
+            document.getElementById('stepContent' + currentStep).style.display = 'none';
+            document.getElementById('step' + currentStep).classList.remove('active');
+            document.getElementById('step' + currentStep).classList.add('completed');
+            
+            // Show next step
+            currentStep++;
+            document.getElementById('stepContent' + currentStep).style.display = 'block';
+            document.getElementById('step' + currentStep).classList.add('active');
+        }
+
+        // Previous step
+        function prevStep(step) {
+            // Hide current step
+            document.getElementById('stepContent' + currentStep).style.display = 'none';
+            document.getElementById('step' + currentStep).classList.remove('active');
+            
+            // Show previous step
+            currentStep--;
+            document.getElementById('stepContent' + currentStep).style.display = 'block';
+            document.getElementById('step' + currentStep).classList.remove('completed');
+            document.getElementById('step' + currentStep).classList.add('active');
+        }
+
+        // Toggle password visibility
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleIcon = event.target;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = '👁️';
+            }
+        }
+
+        // Password strength checker
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('passwordStrength');
+            
+            strengthBar.className = 'password-strength-bar';
+            
+            if (password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+                strengthBar.classList.add('strong');
+            } else if (password.length >= 6) {
+                strengthBar.classList.add('medium');
+            } else if (password.length > 0) {
+                strengthBar.classList.add('weak');
+            }
+        }
+
+        // Email validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Handle signup
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const phone = document.getElementById('phone').value;
+            const terms = document.getElementById('terms').checked;
+            
+            if (!terms) {
+                alert('❌ Please accept the Terms of Service to continue');
+                return;
+            }
+            
+            // Show success message
+            document.getElementById('signupForm').style.display = 'none';
+            document.querySelector('.divider').style.display = 'none';
+            document.querySelector('.social-signup').style.display = 'none';
+            document.querySelector('.login-link').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            
+            // In real app, this would create account in database
+            console.log('Account created:', {
+                firstName,
+                lastName,
+                email,
+                phone,
+                password: '***' // Never log actual passwords!
+            });
+            
+            // Redirect to login after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+            
+            return false;
+        }
+
+        // Social signup
+        function socialSignup(provider) {
+            alert('🔐 ' + provider.charAt(0).toUpperCase() + provider.slice(1) + ' Sign Up\n\nThis would integrate with ' + provider + ' OAuth in the full app.');
+        }
+
+        // Show terms
+        function showTerms(event) {
+            event.preventDefault();
+            alert('📜 Terms of Service\n\nIn the full app, this would show the complete Terms of Service document.');
+        }
+
+        // Show privacy
+        function showPrivacy(event) {
+            event.preventDefault();
+            alert('🔒 Privacy Policy\n\nIn the full app, this would show the complete Privacy Policy document.');
+        }
+
+        // Clear errors on input
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                const errorId = this.id + 'Error';
+                const errorElement = document.getElementById(errorId);
+                if (errorElement) {
+                    errorElement.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

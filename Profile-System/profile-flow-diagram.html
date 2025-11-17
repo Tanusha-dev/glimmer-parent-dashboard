@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Child Profile System Flow</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #F7C6FF, #C9B7F5, #A8D1F5);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .title {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+        .flow-container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .flow-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        .flow-box {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+            min-height: 180px;
+        }
+        .flow-box.input {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+        }
+        .flow-box.output {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+        .box-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .box-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .box-content {
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        .box-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .box-content li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .box-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .arrow {
+            font-size: 2.5em;
+            color: #6a1b9a;
+            font-weight: bold;
+        }
+        .vertical-arrow {
+            text-align: center;
+            font-size: 3em;
+            color: #6a1b9a;
+            margin: 20px 0;
+        }
+        .data-flow {
+            background: rgba(102,126,234,0.1);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #667eea;
+        }
+        .data-flow-title {
+            color: #6a1b9a;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .data-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .data-item {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9em;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-box {
+            width: 25px;
+            height: 25px;
+            border-radius: 6px;
+        }
+        .legend-text {
+            color: #555;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🌟 Child Profile System Flow</h1>
+        
+        <div class="flow-container">
+            <!-- Row 1: Input -->
+            <div class="flow-row">
+                <div class="flow-box input">
+                    <div class="box-icon">👨‍👩‍👧</div>
+                    <div class="box-title">1. Parent Setup</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Create child profile</li>
+                            <li>Set learning goals</li>
+                            <li>Configure preferences</li>
+                            <li>Enable bedtime mode</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="arrow">→</div>
+                
+                <div class="flow-box input">
+                    <div class="box-icon">👧</div>
+                    <div class="box-title">2. Child Input</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Select current mood</li>
+                            <li>Choose interests</li>
+                            <li>Pick characters</li>
+                            <li>Set difficulty</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vertical-arrow">↓</div>
+
+            <!-- Data Flow -->
+            <div class="data-flow">
+                <div class="data-flow-title">📊 Profile Data Collected</div>
+                <div class="data-items">
+                    <div class="data-item">👤 Name & Age</div>
+                    <div class="data-item">😊 Emotional State</div>
+                    <div class="data-item">🎯 Learning Goals</div>
+                    <div class="data-item">🎨 Interests</div>
+                    <div class="data-item">📚 Reading Level</div>
+                    <div class="data-item">⭐ Previous Choices</div>
+                </div>
+            </div>
+
+            <div class="vertical-arrow">↓</div>
+
+            <!-- Row 2: Processing -->
+            <div class="flow-row">
+                <div class="flow-box">
+                    <div class="box-icon">🤖</div>
+                    <div class="box-title">3. AI Story Engine</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Analyzes profile data</li>
+                            <li>Selects story path</li>
+                            <li>Adapts tone & pacing</li>
+                            <li>Generates dialogue</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="arrow">→</div>
+                
+                <div class="flow-box">
+                    <div class="box-icon">📖</div>
+                    <div class="box-title">4. Personalization</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Match emotional tone</li>
+                            <li>Insert characters</li>
+                            <li>Add learning content</li>
+                            <li>Adjust difficulty</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vertical-arrow">↓</div>
+
+            <!-- Row 3: Output -->
+            <div class="flow-row">
+                <div class="flow-box output">
+                    <div class="box-icon">🌳</div>
+                    <div class="box-title">5. AR Scene Rendering</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Load forest environment</li>
+                            <li>Place character models</li>
+                            <li>Adjust lighting (mood)</li>
+                            <li>Enable interactions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="arrow">→</div>
+                
+                <div class="flow-box output">
+                    <div class="box-icon">✨</div>
+                    <div class="box-title">6. Live Story Session</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Child explores AR forest</li>
+                            <li>Makes story choices</li>
+                            <li>Collects stars</li>
+                            <li>Learns & has fun!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vertical-arrow">↓</div>
+
+            <!-- Feedback -->
+            <div class="flow-box" style="background: linear-gradient(135deg, #f093fb, #f5576c); max-width: 500px; margin: 0 auto;">
+                <div class="box-icon">📈</div>
+                <div class="box-title">7. Progress Tracking</div>
+                <div class="box-content">
+                    <ul>
+                        <li>Update learning progress</li>
+                        <li>Track engagement</li>
+                        <li>Save choices</li>
+                        <li>Suggest next session</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box" style="background: linear-gradient(135deg, #ff6b9d, #ff8fab);"></div>
+                    <span class="legend-text">Input/Setup</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+                    <span class="legend-text">Processing</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: linear-gradient(135deg, #43e97b, #38f9d7);"></div>
+                    <span class="legend-text">Output/Result</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+                    <span class="legend-text">Feedback Loop</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

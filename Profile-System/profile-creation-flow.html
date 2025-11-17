@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Glimmer - Create Child Profile</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin: 0 0 10px 0;
+        }
+        
+        /* Progress Indicator */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 0 auto 10px;
+            transition: all 0.3s;
+        }
+        .step.active .step-circle {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.1);
+        }
+        .step.completed .step-circle {
+            background: #43e97b;
+            color: white;
+        }
+        .step-label {
+            font-size: 0.85em;
+            color: #999;
+            font-weight: 600;
+        }
+        .step.active .step-label {
+            color: #667eea;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s ease;
+        }
+        
+        /* Form Sections */
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+        }
+        
+        /* Avatar Selection */
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .avatar-option {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            cursor: pointer;
+            border: 4px solid transparent;
+            transition: all 0.3s;
+        }
+        .avatar-option:hover {
+            transform: scale(1.1);
+        }
+        .avatar-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+        }
+        
+        /* Interest Selection */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .interest-card {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .interest-card:hover {
+            transform: translateY(-3px);
+        }
+        .interest-card.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .interest-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+        
+        /* Learning Goals */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .goal-card {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .goal-card:hover {
+            transform: translateY(-2px);
+        }
+        .goal-card.selected {
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+            border-color: #667eea;
+        }
+        .goal-icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        .goal-name {
+            font-weight: 600;
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            justify-content: space-between;
+        }
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            flex: 1;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #667eea;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Summary */
+        .summary-card {
+            background: linear-gradient(135deg, #f0f0f0, #fafafa);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .summary-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            margin: 0 auto 20px;
+        }
+        .summary-name {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .summary-detail {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Create Child Profile</h1>
+            <p style="color: #666;">Let's set up a personalized experience!</p>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="step active" id="step1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Basic Info</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Interests</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Learning Goals</div>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Review</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 25%;"></div>
+            </div>
+        </div>
+
+        <!-- Step 1: Basic Info -->
+        <div class="form-section active" id="section1">
+            <div class="section-title">👋 Let's get started!</div>
+            <div class="section-subtitle">Tell us about your child</div>
+            
+            <div class="form-group">
+                <label>Child's Name *</label>
+                <input type="text" id="childName" placeholder="Enter child's name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Age *</label>
+                <input type="number" id="childAge" min="3" max="12" placeholder="Enter age" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Choose an Avatar</label>
+                <div class="avatar-grid">
+                    <div class="avatar-option selected" data-avatar="👧">👧</div>
+                    <div class="avatar-option" data-avatar="👦">👦</div>
+                    <div class="avatar-option" data-avatar="🧒">🧒</div>
+                    <div class="avatar-option" data-avatar="👶">👶</div>
+                    <div class="avatar-option" data-avatar="🦸">🦸</div>
+                    <div class="avatar-option" data-avatar="🧚">🧚</div>
+                    <div class="avatar-option" data-avatar="🐱">🐱</div>
+                    <div class="avatar-option" data-avatar="🦊">🦊</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Interests -->
+        <div class="form-section" id="section2">
+            <div class="section-title">🎨 What does your child love?</div>
+            <div class="section-subtitle">Select all that apply</div>
+            
+            <div class="interests-grid">
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🐾</div>
+                    <div>Animals</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🚀</div>
+                    <div>Space</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🦖</div>
+                    <div>Dinosaurs</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🧚</div>
+                    <div>Fairies</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🎭</div>
+                    <div>Stories</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🎵</div>
+                    <div>Music</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">⚽</div>
+                    <div>Sports</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🎨</div>
+                    <div>Art</div>
+                </div>
+                <div class="interest-card" onclick="toggleInterest(this)">
+                    <div class="interest-icon">🤖</div>
+                    <div>Robots</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Learning Goals -->
+        <div class="form-section" id="section3">
+            <div class="section-title">📚 Learning Goals</div>
+            <div class="section-subtitle">What would you like your child to focus on?</div>
+            
+            <div class="goals-grid">
+                <div class="goal-card" onclick="toggleGoal(this)">
+                    <div class="goal-icon">📖</div>
+                    <div class="goal-name">Reading</div>
+                </div>
+                <div class="goal-card" onclick="toggleGoal(this)">
+                    <div class="goal-icon">🔬</div>
+                    <div class="goal-name">Science</div>
+                </div>
+                <div class="goal-card" onclick="toggleGoal(this)">
+                    <div class="goal-icon">🔢</div>
+                    <div class="goal-name">Math</div>
+                </div>
+                <div class="goal-card" onclick="toggleGoal(this)">
+                    <div class="goal-icon">💭</div>
+                    <div class="goal-name">Critical Thinking</div>
+                </div>
+                <div class="goal-card" onclick="toggleGoal(this)">
+                    <div class="goal-icon">🎨</div>
+                    <div class="goal-name">Creativity</div>
+                </div>
+                <div class="goal-card" onclick="toggleGoal(this)">
+                    <div class="goal-icon">❤️</div>
+                    <div class="goal-name">Social-Emotional</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Review -->
+        <div class="form-section" id="section4">
+            <div class="section-title">✨ Almost done!</div>
+            <div class="section-subtitle">Review your child's profile</div>
+            
+            <div class="summary-card">
+                <div class="summary-avatar" id="summaryAvatar">👧</div>
+                <div class="summary-name" id="summaryName">-</div>
+                
+                <div class="summary-detail">
+                    <div class="detail-label">Age</div>
+                    <div id="summaryAge">-</div>
+                </div>
+                
+                <div class="summary-detail">
+                    <div class="detail-label">Interests</div>
+                    <div id="summaryInterests">None selected</div>
+                </div>
+                
+                <div class="summary-detail">
+                    <div class="detail-label">Learning Goals</div>
+                    <div id="summaryGoals">None selected</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="button-group">
+            <button class="btn btn-secondary" id="backBtn" onclick="previousStep()" style="display: none;">← Back</button>
+            <button class="btn btn-secondary" onclick="window.location.href='parent-dashboard.html'">Cancel</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let selectedAvatar = '👧';
+        
+        // Avatar selection
+        document.querySelectorAll('.avatar-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedAvatar = this.dataset.avatar;
+            });
+        });
+        
+        function toggleInterest(card) {
+            card.classList.toggle('selected');
+        }
+        
+        function toggleGoal(card) {
+            card.classList.toggle('selected');
+        }
+        
+        function nextStep() {
+            // Validate current step
+            if (currentStep === 1) {
+                const name = document.getElementById('childName').value;
+                const age = document.getElementById('childAge').value;
+                
+                if (!name || !age) {
+                    alert('Please fill in all required fields!');
+                    return;
+                }
+            }
+            
+            if (currentStep < 4) {
+                currentStep++;
+                updateUI();
+            } else {
+                completeSetup();
+            }
+        }
+        
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        }
+        
+        function updateUI() {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show current section
+            document.getElementById('section' + currentStep).classList.add('active');
+            
+            // Update step indicators
+            for (let i = 1; i <= 4; i++) {
+                const step = document.getElementById('step' + i);
+                step.classList.remove('active', 'completed');
+                
+                if (i < currentStep) {
+                    step.classList.add('completed');
+                } else if (i === currentStep) {
+                    step.classList.add('active');
+                }
+            }
+            
+            // Update progress bar
+            const progress = (currentStep / 4) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update buttons
+            document.getElementById('backBtn').style.display = currentStep > 1 ? 'block' : 'none';
+            document.getElementById('nextBtn').textContent = currentStep === 4 ? 'Create Profile ✨' : 'Next →';
+            
+            // Update summary if on last step
+            if (currentStep === 4) {
+                updateSummary();
+            }
+        }
+        
+        function updateSummary() {
+            const name = document.getElementById('childName').value;
+            const age = document.getElementById('childAge').value;
+            
+            document.getElementById('summaryAvatar').textContent = selectedAvatar;
+            document.getElementById('summaryName').textContent = name;
+            document.getElementById('summaryAge').textContent = age + ' years old';
+            
+            // Get selected interests
+            const interests = Array.from(document.querySelectorAll('#section2 .interest-card.selected'))
+                .map(card => card.textContent.trim());
+            document.getElementById('summaryInterests').textContent = interests.length > 0 
+                ? interests.join(', ') 
+                : 'None selected';
+            
+            // Get selected goals
+            const goals = Array.from(document.querySelectorAll('.goal-card.selected'))
+                .map(card => card.querySelector('.goal-name').textContent);
+            document.getElementById('summaryGoals').textContent = goals.length > 0 
+                ? goals.join(', ') 
+                : 'None selected';
+        }
+        
+        function completeSetup() {
+            const name = document.getElementById('childName').value;
+            alert('🎉 Profile created successfully for ' + name + '!\n\nRedirecting to parent dashboard...');
+            window.location.href = 'parent-dashboard.html';
+        }
+    </script>
+</body>
+</html>
